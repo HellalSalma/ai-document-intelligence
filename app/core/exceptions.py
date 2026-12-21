@@ -16,3 +16,7 @@ class NoExtractableTextError(PDFExtractionError):
 
 class EmptyPDFError(PDFExtractionError):
     """Raised when a PDF file contains no pages."""
+
+
+class TokenLimitExceededError(ValueError):
+    """Raised when the estimated input exceeds the token budget."""
