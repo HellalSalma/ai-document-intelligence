@@ -1,10 +1,17 @@
 import json
+import logging
 from time import perf_counter
 
 from openai import AsyncOpenAI
+from pydantic import ValidationError
 
+from app.clients.error_handler import handle_llm_errors
+from app.clients.response_validator import validate_llm_response
 from app.core.config import Settings
-from app.core.exceptions import TokenLimitExceededError
+from app.core.exceptions import (
+    LLMInvalidResponseError,
+    TokenLimitExceededError,
+)
 from app.prompts.analysis import build_analysis_prompt
 from app.prompts.classification import (
     DOCUMENT_CATEGORIES,
@@ -18,6 +25,8 @@ from app.schemas.analysis_metrics import (
 from app.schemas.document_analysis import DocumentAnalysis
 from app.services.cost_calculator import calculate_cost
 from app.services.token_counter import count_tokens
+
+logger = logging.getLogger(__name__)
 
 
 class DocumentAnalyzer:
@@ -63,24 +72,30 @@ class DocumentAnalyzer:
             instructions=instructions,
         )
 
-        response = await self._client.responses.create(
-            model=self._settings.openai_model,
-            instructions=instructions,
-            input=document_text,
-            max_output_tokens=min(
-                100,
-                self._settings.openai_max_output_tokens,
-            ),
-            store=False,
-        )
+        async with handle_llm_errors(
+            timeout=self._settings.llm_request_timeout,
+        ):
+            response = await self._client.responses.create(
+                model=self._settings.openai_model,
+                instructions=instructions,
+                input=document_text,
+                max_output_tokens=min(
+                    100,
+                    self._settings.openai_max_output_tokens,
+                ),
+                store=False,
+            )
 
-        if response.status != "completed":
-            raise RuntimeError("Document classification did not complete.")
+        validate_llm_response(response)
 
         category = response.output_text.strip().lower()
 
         if category not in DOCUMENT_CATEGORIES:
-            raise ValueError("Invalid document category returned by the model.")
+            logger.warning("Invalid document category returned.")
+
+            raise LLMInvalidResponseError(
+                "Invalid document category returned by the model."
+            )
 
         return category
 
@@ -103,51 +118,74 @@ class DocumentAnalyzer:
         )
 
         start_time = perf_counter()
-
-        response = await self._client.responses.parse(
-            model=self._settings.openai_model,
-            instructions=instructions,
-            input=document_text,
-            text_format=DocumentAnalysis,
-            max_output_tokens=self._settings.openai_max_output_tokens,
-            store=False,
-        )
+        async with handle_llm_errors(
+            timeout=self._settings.llm_request_timeout,
+        ):
+            response = await self._client.responses.parse(
+                model=self._settings.openai_model,
+                instructions=instructions,
+                input=document_text,
+                text_format=DocumentAnalysis,
+                max_output_tokens=self._settings.openai_max_output_tokens,
+                store=False,
+            )
 
         latency_ms = (perf_counter() - start_time) * 1000
-
-        if response.status != "completed":
-            raise RuntimeError("Document analysis did not complete.")
+        validate_llm_response(response)
 
         analysis = response.output_parsed
 
-        if analysis is None:
-            raise RuntimeError("No structured document analysis returned.")
+        if not isinstance(analysis, DocumentAnalysis):
+            logger.warning("Structured document analysis is missing.")
+
+            raise LLMInvalidResponseError(
+                "No valid structured document analysis returned."
+            )
 
         usage = None
         estimated_cost = None
 
-        if response.usage is not None:
-            usage = TokenUsage(
-                input_tokens=response.usage.input_tokens,
-                output_tokens=response.usage.output_tokens,
-                total_tokens=response.usage.total_tokens,
-                cached_tokens=(response.usage.input_tokens_details.cached_tokens),
-                reasoning_tokens=(
-                    response.usage.output_tokens_details.reasoning_tokens
-                ),
-            )
+        try:
+            if response.usage is not None:
+                usage = TokenUsage(
+                    input_tokens=response.usage.input_tokens,
+                    output_tokens=response.usage.output_tokens,
+                    total_tokens=response.usage.total_tokens,
+                    cached_tokens=(response.usage.input_tokens_details.cached_tokens),
+                    reasoning_tokens=(
+                        response.usage.output_tokens_details.reasoning_tokens
+                    ),
+                )
 
-            estimated_cost = calculate_cost(
+                estimated_cost = calculate_cost(
+                    model=response.model,
+                    usage=usage,
+                )
+
+            metrics = AnalysisMetrics(
                 model=response.model,
+                estimated_input_tokens=estimated_input_tokens,
                 usage=usage,
+                estimated_cost_usd=estimated_cost,
+                latency_ms=round(latency_ms, 2),
             )
 
-        metrics = AnalysisMetrics(
-            model=response.model,
-            estimated_input_tokens=estimated_input_tokens,
-            usage=usage,
-            estimated_cost_usd=estimated_cost,
-            latency_ms=round(latency_ms, 2),
+        except ValidationError as exc:
+            logger.warning("Invalid LLM usage or metrics.")
+
+            raise LLMInvalidResponseError(
+                "The LLM returned invalid analysis metrics."
+            ) from exc
+
+        logger.info(
+            "Document analysis completed: "
+            "model=%s input_tokens=%s output_tokens=%s "
+            "estimated_cost_usd=%s latency_ms=%.2f",
+            metrics.model,
+            usage.input_tokens if usage else None,
+            usage.output_tokens if usage else None,
+            metrics.estimated_cost_usd,
+            metrics.latency_ms,
         )
 
         return DocumentAnalysisResult(

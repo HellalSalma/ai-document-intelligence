@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     openai_timeout: float = Field(default=30.0, gt=0.0)
     openai_max_retries: int = Field(default=2, ge=0)
 
+    llm_request_timeout: float = Field(default=60.0, gt=0)
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
