@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -12,48 +13,51 @@ on:
 permissions:
   contents: read
 
-jobs: 
+jobs:
   quality-and-tests:
     name: Code Quality and Tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
-  
-  env:
-    OPENAI_API_KEY: test-key
-    OPENAI_MODEL: gpt-5.4-mini
 
-  steps:
-    - name: checkout repository
-      uses: actions/checkout@v4
+    env:
+      OPENAI_API_KEY: test-key
+      OPENAI_MODEL: gpt-5.4-mini
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v6
-      with:
-        enable-cache: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      run: uv python install 3.12
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
 
-    - name: Install dependencies
-      run: uv sync --locked --dev
+      - name: Set up Python
+        run: uv python install 3.12
 
-    - name: Run Ruff linting
-      run: uv run ruff format --check app tests 
+      - name: Install dependencies
+        run: uv sync --locked --dev
 
-    - name: Run tests with coverage
-      runs: |
-        uv run pytest \
-          --cov=app \
-          --cov-report=term-missing \
-          --cov-report=xml \
-          --cov-report=html
-    
-    - name: Upload coverage report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: coverage-report
-        path: |
-          coverage.xml
-          htmlcov/
-        if-no-files-found: ignore
+      - name: Run Ruff linting
+        run: uv run ruff check app tests
+
+      - name: Check formatting
+        run: uv run ruff format --check app tests
+
+      - name: Run tests with coverage
+        run: |
+          uv run pytest \
+            --cov=app \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-report=html
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            coverage.xml
+            htmlcov/
+          if-no-files-found: ignore
