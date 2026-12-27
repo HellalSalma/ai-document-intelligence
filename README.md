@@ -68,7 +68,7 @@ All demonstration documents contain fictional data.
 
 ```bash
 uv run python scripts/generate_demo_documents.py
-
+```
 ## Supported Document Types
 
 | Type | Description |
