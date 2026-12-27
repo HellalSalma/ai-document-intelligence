@@ -61,3 +61,111 @@ jobs:
             coverage.xml
             htmlcov/
           if-no-files-found: ignore
+
+  docker-smoke-test:
+    name: Docker Build and Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: quality-and-tests
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t ai-document-intelligence:ci .
+
+      - name: Prepare runtime configuration
+        run: |
+          cat > .env <<'EOF'
+          OPENAI_API_KEY=test-key
+          OPENAI_MODEL=gpt-5.4-mini
+          EOF
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Start container
+        run: |
+          docker run -d \
+            --name ai-document-intelligence-ci \
+            --env-file .env \
+            --read-only \
+            --tmpfs /tmp:size=128m,mode=1777 \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            -p 127.0.0.1:8000:8000 \
+            ai-document-intelligence:ci
+
+      - name: Wait for application
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8000/health; then
+              echo "Application is ready."
+              exit 0
+            fi
+
+            sleep 2
+          done
+
+          echo "Application failed to start."
+          exit 1
+
+      - name: Test API endpoints
+        run: |
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8000/health
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8000/info
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8000/openapi.json \
+            -o /dev/null
+
+      - name: Test PDF extraction
+        run: |
+          docker exec ai-document-intelligence-ci \
+            python -c \
+            "import pymupdf; d=pymupdf.open(); p=d.new_page(); p.insert_text((72,72),'Invoice total: 500 EUR'); d.save('/tmp/invoice.pdf'); d.close()"
+
+          docker cp \
+            ai-document-intelligence-ci:/tmp/invoice.pdf \
+            ./invoice.pdf
+
+          curl --fail --silent --show-error \
+            -X POST \
+            http://127.0.0.1:8000/documents/upload \
+            -F "file=@invoice.pdf;type=application/pdf" \
+            -o extraction.json
+
+          python3 -c \
+            "import json; d=json.load(open('extraction.json')); assert d['extraction']['page_count']==1; assert '500 EUR' in d['extraction']['pages'][0]['text']"
+
+      - name: Verify non-root execution
+        run: |
+          docker exec ai-document-intelligence-ci \
+            python -c "import os; assert os.getuid() != 0"
+
+      - name: Verify runtime image
+        run: |
+          docker exec ai-document-intelligence-ci \
+            python -c \
+            "import importlib.util; assert importlib.util.find_spec('pytest') is None"
+
+          docker exec ai-document-intelligence-ci \
+            sh -c 'test ! -f /app/.env'
+
+      - name: Display container logs
+        if: always()
+        run: |
+          docker logs ai-document-intelligence-ci || true
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f ai-document-intelligence-ci || true
+          rm -f .env invoice.pdf extraction.json
