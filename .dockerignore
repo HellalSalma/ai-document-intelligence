@@ -1,0 +1,58 @@
+
+# Git
+.git
+.github
+.gitignore
+
+# Python environments
+.venv
+venv
+env
+
+# Python cache
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Tests and coverage
+tests
+.pytest_cache
+.coverage
+.coverage.*
+htmlcov
+coverage.xml
+
+# Development tools
+.ruff_cache
+.mypy_cache
+.vscode
+.idea
+
+# Experiments and local data
+experiments
+data
+artifacts
+models
+logs
+
+# Documents
+**/*.pdf
+
+# Build artifacts
+build
+dist
+**/*.egg-info
+
+# Documentation
+docs
+README.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
