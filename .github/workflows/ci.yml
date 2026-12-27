@@ -130,11 +130,10 @@ jobs:
         run: |
           docker exec ai-document-intelligence-ci \
             python -c \
-            "import pymupdf; d=pymupdf.open(); p=d.new_page(); p.insert_text((72,72),'Invoice total: 500 EUR'); d.save('/tmp/invoice.pdf'); d.close()"
+            "import sys; import pymupdf; d=pymupdf.open(); p=d.new_page(); p.insert_text((72,72),'Invoice total: 500 EUR'); sys.stdout.buffer.write(d.tobytes()); d.close()" \
+            > invoice.pdf
 
-          docker cp \
-            ai-document-intelligence-ci:/tmp/invoice.pdf \
-            ./invoice.pdf
+          test -s invoice.pdf
 
           curl --fail --silent --show-error \
             -X POST \
@@ -143,8 +142,7 @@ jobs:
             -o extraction.json
 
           python3 -c \
-            "import json; d=json.load(open('extraction.json')); assert d['extraction']['page_count']==1; assert '500 EUR' in d['extraction']['pages'][0]['text']"
-
+            "import json; d=json.load(open('extraction.json')); assert d['extraction']['page_count']==1; assert '500 EUR' in d['extraction']['pages'][0]['text']; print('PASS: PDF extraction')"
       - name: Verify non-root execution
         run: |
           docker exec ai-document-intelligence-ci \
