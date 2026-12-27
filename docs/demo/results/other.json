@@ -1,0 +1,44 @@
+{
+    "document": {
+        "filename": "other.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 2529,
+        "page_count": 1,
+        "total_characters": 281
+    },
+    "analysis": {
+        "document_type": "other",
+        "summary": "Internal announcement stating that Example Technologies Ltd will close the office on 2027-01-01 and resume normal operations on 2027-01-04.",
+        "key_points": [
+            "The document is an internal announcement for Example Technologies Ltd.",
+            "The office will be closed on January 1, 2027.",
+            "Normal operations will resume on January 4, 2027.",
+            "Employees are directed to contact their team managers with scheduling questions."
+        ],
+        "entities": {
+            "persons": [],
+            "organizations": [
+                "Example Technologies Ltd"
+            ]
+        },
+        "dates": [
+            "2026-12-20",
+            "2027-01-01",
+            "2027-01-04"
+        ],
+        "financial_amounts": []
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 825,
+        "usage": {
+            "input_tokens": 870,
+            "output_tokens": 143,
+            "total_tokens": 1013,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.0012959999999999998,
+        "latency_ms": 1818.35
+    }
+}

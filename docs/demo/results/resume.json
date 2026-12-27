@@ -1,0 +1,46 @@
+{
+    "document": {
+        "filename": "resume.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 2897,
+        "page_count": 1,
+        "total_characters": 252
+    },
+    "analysis": {
+        "document_type": "resume",
+        "summary": "A synthetic resume for Alex Example, a Software Engineer, listing a master's degree in Computer Science, technical skills, and experience at Example Technologies from 2022 to 2026.",
+        "key_points": [
+            "Name: Alex Example",
+            "Position: Software Engineer",
+            "Education: Master's degree in Computer Science",
+            "Skills include Python, FastAPI, Docker, SQL, and Git",
+            "Experience as Software Engineer at Example Technologies from 2022 to 2026"
+        ],
+        "entities": {
+            "persons": [
+                "Alex Example"
+            ],
+            "organizations": [
+                "Example Technologies"
+            ]
+        },
+        "dates": [
+            "2022",
+            "2026"
+        ],
+        "financial_amounts": []
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 816,
+        "usage": {
+            "input_tokens": 861,
+            "output_tokens": 132,
+            "total_tokens": 993,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.00123975,
+        "latency_ms": 1904.29
+    }
+}

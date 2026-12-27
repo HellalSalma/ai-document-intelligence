@@ -1,0 +1,53 @@
+{
+    "document": {
+        "filename": "contract.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 2968,
+        "page_count": 1,
+        "total_characters": 309
+    },
+    "analysis": {
+        "document_type": "contract",
+        "summary": "A service agreement between Example Technologies Ltd and Demo Solutions Ltd for software development and maintenance from 2027-01-01 to 2027-06-30, with a monthly fee of 3000 EUR and a 30-day termination notice period.",
+        "key_points": [
+            "The document is a service agreement.",
+            "Parties are Example Technologies Ltd and Demo Solutions Ltd.",
+            "The agreement is effective on 2027-01-01 and ends on 2027-06-30.",
+            "The service provided is software development and maintenance.",
+            "The monthly service fee is 3000 EUR.",
+            "Termination requires 30 days' notice.",
+            "Both parties have confidentiality obligations."
+        ],
+        "entities": {
+            "persons": [],
+            "organizations": [
+                "Example Technologies Ltd",
+                "Demo Solutions Ltd"
+            ]
+        },
+        "dates": [
+            "2027-01-01",
+            "2027-06-30"
+        ],
+        "financial_amounts": [
+            {
+                "amount": 3000.0,
+                "currency": "EUR",
+                "description": "Monthly service fee"
+            }
+        ]
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 830,
+        "usage": {
+            "input_tokens": 875,
+            "output_tokens": 199,
+            "total_tokens": 1074,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.0015517500000000002,
+        "latency_ms": 3705.65
+    }
+}

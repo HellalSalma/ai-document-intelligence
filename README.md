@@ -1,3 +1,9 @@
+![CI](https://github.com/HellalSalma/ai-document-intelligence/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+![Coverage](https://img.shields.io/badge/Coverage-%E2%89%A585%25-brightgreen)
+![Version](https://img.shields.io/badge/Version-0.1.0-blue)
 
 # AI Document Intelligence
 
@@ -30,6 +36,39 @@ automated testing, and containerized deployment.
 - Continuous integration with GitHub Actions
 - Containerized execution with Docker and Docker Compose
 
+## Demonstration
+
+The repository includes six synthetic PDF documents
+covering all supported document categories.
+
+All demonstration documents contain fictional data.
+
+| Document type | Sample PDF | Analysis result |
+|---|---|---|
+| Invoice | [PDF](docs/demo/documents/invoice.pdf) | [JSON](docs/demo/results/invoice.json) |
+| Contract | [PDF](docs/demo/documents/contract.pdf) | [JSON](docs/demo/results/contract.json) |
+| Resume | [PDF](docs/demo/documents/resume.pdf) | [JSON](docs/demo/results/resume.json) |
+| Receipt | [PDF](docs/demo/documents/receipt.pdf) | [JSON](docs/demo/results/receipt.json) |
+| Report | [PDF](docs/demo/documents/report.pdf) | [JSON](docs/demo/results/report.json) |
+| Other | [PDF](docs/demo/documents/other.pdf) | [JSON](docs/demo/results/other.json) |
+
+### API Documentation
+
+![Swagger UI](docs/demo/screenshots/swagger-ui.png)
+
+### Structured Document Analysis
+
+![Document Analysis](docs/demo/screenshots/document-analysis.png)
+
+### Continuous Integration
+
+![CI Pipeline](docs/demo/screenshots/ci-pipeline.png)
+
+### Reproduce the Demo Documents
+
+```bash
+uv run python scripts/generate_demo_documents.py
+```
 ## Supported Document Types
 
 | Type | Description |

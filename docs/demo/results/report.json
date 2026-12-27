@@ -1,0 +1,63 @@
+{
+    "document": {
+        "filename": "report.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 2891,
+        "page_count": 1,
+        "total_characters": 310
+    },
+    "analysis": {
+        "document_type": "report",
+        "summary": "A quarterly business report for Example Technologies Ltd covering Q4 2026, including revenue, expenses, operating profit, customer retention, a key achievement, and a recommendation.",
+        "key_points": [
+            "Reporting period is Q4 2026.",
+            "Organization is Example Technologies Ltd.",
+            "Revenue is 120000 EUR.",
+            "Operating expenses are 85000 EUR.",
+            "Operating profit is 35000 EUR.",
+            "Customer retention is 92%.",
+            "Key achievement noted is a successful product launch.",
+            "Recommendation is to expand customer support."
+        ],
+        "entities": {
+            "persons": [],
+            "organizations": [
+                "Example Technologies Ltd"
+            ]
+        },
+        "dates": [
+            "2026-10-01",
+            "2026-12-31"
+        ],
+        "financial_amounts": [
+            {
+                "amount": 120000.0,
+                "currency": "EUR",
+                "description": "Revenue"
+            },
+            {
+                "amount": 85000.0,
+                "currency": "EUR",
+                "description": "Operating expenses"
+            },
+            {
+                "amount": 35000.0,
+                "currency": "EUR",
+                "description": "Operating profit"
+            }
+        ]
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 827,
+        "usage": {
+            "input_tokens": 872,
+            "output_tokens": 191,
+            "total_tokens": 1063,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.0015135,
+        "latency_ms": 1450.16
+    }
+}

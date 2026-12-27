@@ -1,0 +1,71 @@
+{
+    "document": {
+        "filename": "invoice.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 3118,
+        "page_count": 1,
+        "total_characters": 292
+    },
+    "analysis": {
+        "document_type": "invoice",
+        "summary": "Fictional invoice from Example Technologies Ltd to Demo Solutions Ltd for software consulting and technical support, with a total amount due of 1500 EUR.",
+        "key_points": [
+            "Invoice number is DEMO-2026-001.",
+            "Issue date is 2026-12-01 and due date is 2026-12-31.",
+            "Seller is Example Technologies Ltd and customer is Demo Solutions Ltd.",
+            "Charges include software consulting (1000 EUR) and technical support (250 EUR).",
+            "Subtotal is 1250 EUR, VAT is 250 EUR, and total amount due is 1500 EUR."
+        ],
+        "entities": {
+            "persons": [],
+            "organizations": [
+                "Example Technologies Ltd",
+                "Demo Solutions Ltd"
+            ]
+        },
+        "dates": [
+            "2026-12-01",
+            "2026-12-31"
+        ],
+        "financial_amounts": [
+            {
+                "amount": 1000.0,
+                "currency": "EUR",
+                "description": "Software consulting"
+            },
+            {
+                "amount": 250.0,
+                "currency": "EUR",
+                "description": "Technical support"
+            },
+            {
+                "amount": 1250.0,
+                "currency": "EUR",
+                "description": "Subtotal"
+            },
+            {
+                "amount": 250.0,
+                "currency": "EUR",
+                "description": "VAT"
+            },
+            {
+                "amount": 1500.0,
+                "currency": "EUR",
+                "description": "Total amount due"
+            }
+        ]
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 848,
+        "usage": {
+            "input_tokens": 893,
+            "output_tokens": 241,
+            "total_tokens": 1134,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.00175425,
+        "latency_ms": 3591.81
+    }
+}

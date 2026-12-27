@@ -1,0 +1,61 @@
+{
+    "document": {
+        "filename": "receipt.pdf",
+        "content_type": "application/pdf",
+        "size_bytes": 2678,
+        "page_count": 1,
+        "total_characters": 228
+    },
+    "analysis": {
+        "document_type": "receipt",
+        "summary": "A synthetic payment receipt showing a completed credit card payment to Example Store on 2026-12-15 for a keyboard and mouse, totaling 75 EUR.",
+        "key_points": [
+            "Receipt number is DEMO-R-001.",
+            "Merchant is Example Store.",
+            "Payment date is 2026-12-15.",
+            "Items listed are a keyboard for 50 EUR and a mouse for 25 EUR.",
+            "Total paid is 75 EUR.",
+            "Payment method is credit card.",
+            "Payment status is completed."
+        ],
+        "entities": {
+            "persons": [],
+            "organizations": [
+                "Example Store"
+            ]
+        },
+        "dates": [
+            "2026-12-15"
+        ],
+        "financial_amounts": [
+            {
+                "amount": 50.0,
+                "currency": "EUR",
+                "description": "Keyboard"
+            },
+            {
+                "amount": 25.0,
+                "currency": "EUR",
+                "description": "Mouse"
+            },
+            {
+                "amount": 75.0,
+                "currency": "EUR",
+                "description": "Total paid"
+            }
+        ]
+    },
+    "metrics": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "estimated_input_tokens": 824,
+        "usage": {
+            "input_tokens": 869,
+            "output_tokens": 176,
+            "total_tokens": 1045,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.00144375,
+        "latency_ms": 1412.95
+    }
+}
